@@ -3,15 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>La primera página web</title>
+  <title>Contador interactivo</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <main class="tarjeta">
-    <h1>Mi contador :0</h1>
-    <p class="descripcion">Haz clic en el botón para sumar de dos en dos</p>
+    <h1>Mi contador</h1>
+    <p class="descripcion">Usa los botones o las teclas + / - / R.</p>
     <p id="valor" class="numero">0</p>
-    <button id="btn-sumar" type="button">Sumar +2</button>
+
+    <div class="botones">
+      <button id="btn-restar" class="secundario" type="button">-1</button>
+      <button id="btn-reiniciar" class="peligro" type="button">Reiniciar</button>
+      <button id="btn-sumar" type="button">+1</button>
+    </div>
   </main>
 
   <script src="./app.js"></script>

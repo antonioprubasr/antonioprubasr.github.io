@@ -18,26 +18,52 @@ body {
   border-radius: 12px;
   text-align: center;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-  width: min(90vw, 340px);
+  width: min(92vw, 380px);
 }
 
 .numero {
-  font-size: 3rem;
+  font-size: 3.5rem;
   font-weight: 700;
-  margin: 1rem 0;
+  margin: 1rem 0 1.5rem;
   color: #2563eb;
+  transition: transform 0.1s ease, color 0.15s ease;
+}
+
+.numero.positivo {
+  color: #16a34a;
+}
+
+.numero.negativo {
+  color: #dc2626;
+}
+
+.botones {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
 }
 
 button {
   background: #2563eb;
   color: #ffffff;
   border: none;
-  padding: 0.75rem 1.25rem;
+  padding: 0.75rem 1rem;
   border-radius: 8px;
   font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
+  flex: 1;
 }
 
 button:hover {
-  background: #1d4ed8;
+  filter: brightness(0.92);
+}
+
+button.secundario {
+  background: #475569;
+}
+
+button.peligro {
+  background: #e2e8f0;
+  color: #0f172a;
 }
