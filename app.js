@@ -1,44 +1,57 @@
-const btnSumar = document.querySelector("#btn-sumar");
-const btnRestar = document.querySelector("#btn-restar");
-const btnReiniciar = document.querySelector("#btn-reiniciar");
-const textoValor = document.querySelector("#valor");
+const casillas = document.querySelectorAll(".casilla");
+const estadoTexto = document.querySelector("#estado");
+const btnReiniciar = document.querySelector("#reiniciar");
 
-const CLAVE_STORAGE = "mi_contador_valor";
-let contador = Number(localStorage.getItem(CLAVE_STORAGE)) || 0;
+const combinacionGanadora = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8], // filas
+  [0, 3, 6], [1, 4, 7], [2, 5, 8], // columnas
+  [0, 4, 8], [2, 4, 6]             // diagonales
+];
 
-function actualizarVista() {
-  textoValor.textContent = contador;
-  textoValor.classList.toggle("positivo", contador > 0);
-  textoValor.classList.toggle("negativo", contador < 0);
-  localStorage.setItem(CLAVE_STORAGE, contador);
+let tablero = Array(9).fill("");
+let turnoActual = "X";
+let juegoActivo = true;
+
+function verificarGanador() {
+  for (const [a, b, c] of combinacionGanadora) {
+    if (tablero[a] && tablero[a] === tablero[b] && tablero[a] === tablero[c]) {
+      estadoTexto.textContent = `¡Ganó ${turnoActual}!`;
+      casillas[a].classList.add("ganadora");
+      casillas[b].classList.add("ganadora");
+      casillas[c].classList.add("ganadora");
+      juegoActivo = false;
+      return;
+    }
+  }
+
+  if (!tablero.includes("")) {
+    estadoTexto.textContent = "¡Empate!";
+    juegoActivo = false;
+    return;
+  }
+
+  turnoActual = turnoActual === "X" ? "O" : "X";
+  estadoTexto.textContent = `Turno de: ${turnoActual}`;
 }
 
-btnSumar.addEventListener("click", () => {
-  contador += 1;
-  actualizarVista();
-});
+casillas.forEach((casilla, indice) => {
+  casilla.addEventListener("click", () => {
+    if (!juegoActivo || tablero[indice] !== "") return;
 
-btnRestar.addEventListener("click", () => {
-  contador -= 1;
-  actualizarVista();
+    tablero[indice] = turnoActual;
+    casilla.textContent = turnoActual;
+    casilla.classList.add(turnoActual.toLowerCase());
+    verificarGanador();
+  });
 });
 
 btnReiniciar.addEventListener("click", () => {
-  contador = 0;
-  actualizarVista();
+  tablero = Array(9).fill("");
+  turnoActual = "X";
+  juegoActivo = true;
+  estadoTexto.textContent = "Turno de: X";
+  casillas.forEach((casilla) => {
+    casilla.textContent = "";
+    casilla.classList.remove("x", "o", "ganadora");
+  });
 });
-
-document.addEventListener("keydown", (evento) => {
-  if (evento.key === "+" || evento.key === "ArrowUp") {
-    contador += 1;
-    actualizarVista();
-  } else if (evento.key === "-" || evento.key === "ArrowDown") {
-    contador -= 1;
-    actualizarVista();
-  } else if (evento.key.toLowerCase() === "r") {
-    contador = 0;
-    actualizarVista();
-  }
-});
-
-actualizarVista();
